@@ -4,18 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>erlokc</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
             user-select: none;
         }
 
         body {
             background-color: #09090b;
-            background-image: radial-gradient(circle at 50% 50%, #18181b 0%, #09090b 100%);
+            background-image: radial-gradient(circle at 50% 45%, #1a1a1f 0%, #09090b 100%);
             background-size: cover;
             background-position: center;
             color: #ffffff;
@@ -53,7 +56,8 @@
         }
 
         .enter-text {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
+            font-weight: 700;
             letter-spacing: 2px;
             color: #a1a1aa;
             animation: pulse 2s infinite;
@@ -67,15 +71,15 @@
         .card {
             position: relative;
             z-index: 10;
-            margin-top: -6vh;
+            margin-top: -12vh;
             background: rgba(24, 24, 27, 0.55);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 40px 30px;
+            border-radius: 24px;
+            padding: 38px 28px;
             width: 90%;
-            max-width: 400px;
+            max-width: 390px;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
             transition: transform 0.2s ease, border-color 0.3s ease;
@@ -91,7 +95,7 @@
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid rgba(255, 255, 255, 0.15);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             box-shadow: 0 0 25px rgba(255, 255, 255, 0.08);
             transition: transform 0.3s ease;
         }
@@ -101,25 +105,28 @@
         }
 
         .username {
-            font-size: 1.7rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
         }
 
         .bio-text {
-            font-size: 0.95rem;
-            color: #a1a1aa;
-            min-height: 22px;
-            margin-bottom: 28px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #d4d4d8;
+            min-height: 26px;
+            margin-bottom: 26px;
         }
 
         .cursor {
             display: inline-block;
-            width: 2px;
+            width: 2.5px;
             background-color: #ffffff;
-            animation: blink 0.8s infinite;
+            border-radius: 2px;
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
         }
 
         @keyframes blink {
@@ -130,15 +137,15 @@
         .links {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 18px;
         }
 
         .link-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             color: #e4e4e7;
             display: flex;
             justify-content: center;
@@ -149,45 +156,172 @@
         }
 
         .link-btn svg {
-            width: 22px;
-            height: 22px;
+            width: 23px;
+            height: 23px;
             fill: currentColor;
         }
 
         .link-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.16);
             color: #ffffff;
             transform: translateY(-4px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .audio-control {
+        .audio-wrapper {
             position: fixed;
             top: 20px;
             left: 20px;
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: rgba(24, 24, 27, 0.6);
+            z-index: 50;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .audio-toggle {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(24, 24, 27, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            backdrop-filter: blur(10px);
-            z-index: 50;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             transition: 0.2s;
+            flex-shrink: 0;
         }
 
-        .audio-control svg {
+        .audio-toggle:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .audio-toggle svg {
             width: 20px;
             height: 20px;
             fill: currentColor;
         }
 
-        .audio-control:hover {
+        .audio-menu {
+            background: rgba(24, 24, 27, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 14px 16px;
+            width: 230px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateX(-10px) scale(0.96);
+            pointer-events: none;
+            transition: all 0.25s ease;
+        }
+
+        .audio-menu.open {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .track-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .music-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .music-bars span {
+            width: 3px;
+            background: #f472b6;
+            border-radius: 2px;
+            animation: eq 0.8s ease-in-out infinite;
+        }
+
+        .music-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+        .music-bars span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+        .music-bars span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+
+        .music-bars.paused span {
+            animation: none;
+            height: 4px;
+            background: #71717a;
+        }
+
+        @keyframes eq {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+
+        .track-info {
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .track-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-artist {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a1a1aa;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mute-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .mute-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .vol-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
             background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .vol-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -199,13 +333,33 @@
         <div class="enter-text">[ click ]</div>
     </div>
 
-    <div class="audio-control" onclick="toggleMute()">
-        <svg id="icon-unmuted" viewBox="0 0 24 24">
-            <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-4 0h-2.59l-5 5H2v6h.41l5 5H10V3.23zm6.5 8.77c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-        </svg>
-        <svg id="icon-muted" viewBox="0 0 24 24" style="display: none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-        </svg>
+    <div class="audio-wrapper">
+        <div class="audio-toggle" onclick="toggleAudioMenu()">
+            <svg id="icon-unmuted" viewBox="0 0 24 24">
+                <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-4 0h-2.59l-5 5H2v6h.41l5 5H10V3.23zm6.5 8.77c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+            </svg>
+            <svg id="icon-muted" viewBox="0 0 24 24" style="display: none;">
+                <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+            </svg>
+        </div>
+
+        <div class="audio-menu" id="audio-menu">
+            <div class="track-header">
+                <div class="music-bars" id="music-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="track-info">
+                    <div class="track-title">i'll sing for you</div>
+                    <div class="track-artist">love letter</div>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="mute-btn" id="mute-btn" onclick="toggleMute()">Мут</button>
+                <input type="range" class="vol-slider" id="vol-slider" min="0" max="1" step="0.05" value="0.7" oninput="changeVolume(this.value)">
+            </div>
+        </div>
     </div>
 
     <audio id="bg-music" loop>
@@ -222,12 +376,12 @@
         </div>
 
         <div class="links">
-            <a href="https://t.me/@j8a9l" target="_blank" class="link-btn" title="Telegram">
+            <a id="tg-link" href="#" target="_blank" class="link-btn" title="Telegram">
                 <svg viewBox="0 0 24 24">
                     <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
                 </svg>
             </a>
-            <a href="https://discord.com/users/1273215759413280809" target="_blank" class="link-btn" title="Discord">
+            <a href="https://discord.com" target="_blank" class="link-btn" title="Discord">
                 <svg viewBox="0 0 24 24">
                     <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
                 </svg>
@@ -236,62 +390,92 @@
     </div>
 
     <script>
+        document.getElementById('tg-link').href = 'https://t.' + 'me/' + 'j8a9l';
+
         const music = document.getElementById('bg-music');
         const iconUnmuted = document.getElementById('icon-unmuted');
         const iconMuted = document.getElementById('icon-muted');
-        music.volume = 0.3;
+        const muteBtn = document.getElementById('mute-btn');
+        const musicBars = document.getElementById('music-bars');
+        const audioMenu = document.getElementById('audio-menu');
+        music.volume = 0.7;
 
         function enterSite() {
             document.getElementById('enter-screen').classList.add('hidden');
             music.play().catch(() => {});
         }
 
-        function toggleMute() {
-            if (music.muted) {
-                music.muted = false;
-                iconUnmuted.style.display = 'block';
-                iconMuted.style.display = 'none';
-            } else {
-                music.muted = true;
+        function toggleAudioMenu() {
+            audioMenu.classList.toggle('open');
+        }
+
+        function updateAudioUI() {
+            if (music.muted || music.volume === 0) {
                 iconUnmuted.style.display = 'none';
                 iconMuted.style.display = 'block';
+                muteBtn.textContent = 'Анмут';
+                musicBars.classList.add('paused');
+            } else {
+                iconUnmuted.style.display = 'block';
+                iconMuted.style.display = 'none';
+                muteBtn.textContent = 'Мут';
+                musicBars.classList.remove('paused');
             }
         }
 
-        const phrases = [
-            "прости",
-            "пожалуйста",
-            "прости"
-        ];
-        
-        let phraseIndex = 0;
+        function toggleMute() {
+            music.muted = !music.muted;
+            updateAudioUI();
+        }
+
+        function changeVolume(val) {
+            music.volume = val;
+            if (val > 0 && music.muted) {
+                music.muted = false;
+            }
+            updateAudioUI();
+        }
+
+        const words = ["прости", "пожалуйста", "прости"];
+        let wordIndex = 0;
         let charIndex = 0;
-        let isDeleting = false;
+        let currentFullText = "";
+        let isDeletingAll = false;
         const typeTarget = document.getElementById('typewriter');
 
         function typeEffect() {
-            const currentPhrase = phrases[phraseIndex];
-            
-            if (isDeleting) {
-                typeTarget.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typeTarget.textContent = currentPhrase.substring(0, charIndex + 1);
+            if (!isDeletingAll) {
+                const targetWord = words[wordIndex];
+                const prefix = wordIndex > 0 ? words.slice(0, wordIndex).join(", ") + ", " : "";
                 charIndex++;
+                currentFullText = prefix + targetWord.substring(0, charIndex);
+                typeTarget.textContent = currentFullText;
+
+                if (charIndex === targetWord.length) {
+                    if (wordIndex < words.length - 1) {
+                        wordIndex++;
+                        charIndex = 0;
+                        setTimeout(typeEffect, 350);
+                    } else {
+                        isDeletingAll = true;
+                        setTimeout(typeEffect, 1200);
+                    }
+                } else {
+                    setTimeout(typeEffect, 55);
+                }
+            } else {
+                currentFullText = currentFullText.slice(0, -1);
+                typeTarget.textContent = currentFullText;
+
+                if (currentFullText.length === 0) {
+                    isDeletingAll = false;
+                    wordIndex = 0;
+                    charIndex = 0;
+                    setTimeout(typeEffect, 300);
+                } else {
+                    setTimeout(typeEffect, 25);
+                }
             }
-
-            let speed = isDeleting ? 45 : 90;
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                speed = 1400;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                speed = 350;
-            }
-
-            setTimeout(typeEffect, speed);
         }
 
         typeEffect();
@@ -314,7 +498,6 @@
                 x: Math.random() * width,
                 y: Math.random() * height,
                 r: Math.random() * 4 + 3,
-                d: Math.random() * petalCount,
                 speedY: Math.random() * 0.8 + 0.4,
                 speedX: Math.random() * 0.6 - 0.3,
                 angle: Math.random() * Math.PI * 2,
